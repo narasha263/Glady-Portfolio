@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gladys Siato | UI Designer & Web Developer</title>
+<meta name="description" content="Gladys Siato - UI Designer and Web Developer in Nairobi, Kenya. Building modern websites and digital experiences.">
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#0b0b0b;
+    --surface:#151515;
+    --card:#1d1d1d;
+    --accent:#ff7a00;
+    --accent2:#ff9d42;
+    --text:#ffffff;
+    --muted:#b3b3b3;
+    --border:rgba(255,255,255,.08);
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Outfit',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+a{
+    text-decoration:none;
+}
+
+.section{
+    padding:90px 7%;
+}
+
+.section-title{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(2.5rem,6vw,4.5rem);
+    letter-spacing:2px;
+    margin-bottom:20px;
+}
+
+.grad{
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.section-desc{
+    color:var(--muted);
+    max-width:700px;
+    line-height:1.8;
+}
+
+/* NAV */
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 7%;
+    backdrop-filter:blur(12px);
+    background:rgba(0,0,0,.75);
+    border-bottom:1px solid var(--border);
+}
+
+.logo{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:2rem;
+    color:white;
+}
+
+.logo span{
+    color:var(--accent);
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+.nav-links a{
+    color:var(--muted);
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:white;
+}
+
+.cta{
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:white;
+    padding:12px 20px;
+    border-radius:30px;
+    font-weight:600;
+}
+
+.burger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    cursor:pointer;
+}
+
+.burger span{
+    width:25px;
+    height:3px;
+    background:white;
+}
+
+/* HERO */
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:120px 7% 60px;
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    width:100%;
+    align-items:center;
+}
+
+.hero-tag{
+    display:inline-block;
+    padding:8px 16px;
+    border:1px solid rgba(255,122,0,.4);
+    border-radius:30px;
+    color:var(--accent);
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(4rem,10vw,8rem);
+    line-height:.95;
+}
+
+.hero-role{
+    font-size:1.2rem;
+    color:var(--muted);
+    margin:18px 0;
+}
+
+.hero-desc{
+    color:var(--muted);
+    line-height:1.8;
+    max-width:500px;
+}
+
+.hero-btns{
+    margin-top:30px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+}
+
+.btn-primary{
+    padding:15px 28px;
+    border-radius:30px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:white;
+    font-weight:600;
+}
+
+.btn-outline{
+    padding:15px 28px;
+    border-radius:30px;
+    border:1px solid var(--accent);
+    color:white;
+}
+
+.stats{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.stat-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:25px;
+    border-radius:18px;
+}
+
+.stat-number{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:3rem;
+    color:var(--accent);
+}
+
+.stat-text{
+    color:var(--muted);
+}
+ /* SERVICES */
+.services{
+    background:var(--surface);
+}
+
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    margin-top:50px;
+}
+
+.service-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:35px 28px;
+    transition:.3s;
+}
+
+.service-card:hover{
+    transform:translateY(-8px);
+    border-color:var(--accent);
+}
+
+.service-num{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:3rem;
+    color:rgba(255,122,0,.25);
+}
+
+.service-title{
+    font-size:1.3rem;
+    margin:15px 0;
+    font-weight:700;
+}
+
+.service-desc{
+    color:var(--muted);
+    line-height:1.7;
+}
+
+/* PROJECTS */
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    margin-top:50px;
+}
+
+.project-card{
+    background:var(--card);
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid var(--border);
+    transition:.3s;
+}
+
+.project-card:hover{
+    transform:translateY(-8px);
+}
+
+.project-preview{
+    height:220px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:4rem;
+    background:linear-gradient(135deg,#2a1600,#3a2200);
+}
+
+.project-body{
+    padding:25px;
+}
+
+.project-title{
+    font-size:1.2rem;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.project-desc{
+    color:var(--muted);
+    line-height:1.7;
+}
+
+/* ABOUT */
+.about{
+    background:var(--surface);
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+    margin-top:50px;
+}
+
+.about-box{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    height:450px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:7rem;
+}
+
+.about-text p{
+    color:var(--muted);
+    line-height:1.9;
+    margin-bottom:18px;
+}
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:25px;
+}
+
+.skill{
+    padding:10px 16px;
+    background:rgba(255,122,0,.1);
+    border:1px solid rgba(255,122,0,.2);
+    border-radius:30px;
+    color:var(--accent);
+}
+
+/* CONTACT */
+.contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    margin-top:50px;
+}
+
+.contact-card{
+    background:var(--card);
+    padding:25px;
+    border:1px solid var(--border);
+    border-radius:18px;
+    margin-bottom:15px;
+}
+
+.contact-card h4{
+    margin-bottom:8px;
+}
+
+.contact-card p{
+    color:var(--muted);
+}
+
+.contact-form{
+    background:var(--card);
+    padding:30px;
+    border-radius:20px;
+    border:1px solid var(--border);
+}
+
+input, textarea, select{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    background:#111;
+    border:1px solid var(--border);
+    border-radius:10px;
+    color:white;
+    font-family:'Outfit',sans-serif;
+}
+
+textarea{
+    min-height:130px;
+    resize:vertical;
+}
+
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+    border-top:1px solid var(--border);
+    padding:30px 7%;
+    text-align:center;
+    color:var(--muted);
+}
+
+/* WHATSAPP */
+.whatsapp{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:#25D366;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.6rem;
+    color:white;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+    .hero-grid,
+    .services-grid,
+    .projects-grid,
+    .about-grid,
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .nav-links{
+        display:none;
+    }
+
+    .burger{
+        display:flex;
+    }
+
+    .cta{
+        display:none;
+    }
+
+    .section{
+        padding:70px 5%;
+    }
+
+    .hero{
+        padding:110px 5% 60px;
+    }
+}
+/* ── MARQUEE ── */
+.marquee-wrap { background: var(--accent); padding: .7rem 0; overflow: hidden; white-space: nowrap; }
+.marquee-track { display: inline-flex; animation: marquee 18s linear infinite; }
+.marquee-track span { font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: white; padding: 0 2rem; opacity: 0.9; }
+.marquee-track .sep { color: rgba(255,255,255,0.4); }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+</style>
+</head>
+<body>
+  <!-- NAV -->
+<nav>
+    <div class="logo">Gladys<span>.</span></div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="https://wa.me/254796147145" class="cta">Hire Me</a>
+
+    <div class="burger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-grid">
+        <div>
+            <div class="hero-tag">Available for Projects</div>
+            <h1>GLADYS <span class="grad">SIATO</span></h1>
+            <p class="hero-role">UI Designer & Web Developer — Nairobi, Kenya</p>
+            <p class="hero-desc">
+                I build stunning websites and beautiful user interfaces that help businesses grow and stand out online.
+            </p>
+
+            <div class="hero-btns">
+                <a href="#projects" class="btn-primary">View Work</a>
+                <a href="#contact" class="btn-outline">Let's Talk</a>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">20+</div>
+                <div class="stat-text">Projects Delivered</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number">1–3</div>
+                <div class="stat-text">Days Turnaround</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-text">Client Satisfaction</div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>UI Design</span><span class="sep"> ✦ </span>
+    <span>Landing Pages</span><span class="sep"> ✦ </span>
+    <span>Business Websites</span><span class="sep"> ✦ </span>
+    <span>Laravel Development</span><span class="sep"> ✦ </span>
+    <span>Logo Design</span><span class="sep"> ✦ </span>
+    <span>Gladys Siato</span><span class="sep"> ✦ </span>
+    <span>UI Design</span><span class="sep"> ✦ </span>
+    <span>Landing Pages</span><span class="sep"> ✦ </span>
+    <span>Business Websites</span><span class="sep"> ✦ </span>
+    <span>Laravel Development</span><span class="sep"> ✦ </span>
+    <span>Logo Design</span><span class="sep"> ✦ </span>
+    <span>Gladys Siato</span><span class="sep"> ✦ </span>
+  </div>
+</div>
+<!-- SERVICES -->
+<section class="section services" id="services">
+    <h2 class="section-title">MY <span class="grad">SERVICES</span></h2>
+
+    <div class="services-grid">
+        <div class="service-card"><div class="service-num">01</div><div class="service-title">UI Design</div><div class="service-desc">Modern interfaces and prototypes.</div></div>
+        <div class="service-card"><div class="service-num">02</div><div class="service-title">Landing Pages</div><div class="service-desc">High-converting business landing pages.</div></div>
+        <div class="service-card"><div class="service-num">03</div><div class="service-title">Business Websites</div><div class="service-desc">Professional websites for brands.</div></div>
+        <div class="service-card"><div class="service-num">04</div><div class="service-title">Laravel Development</div><div class="service-desc">Backend systems and dashboards.</div></div>
+        <div class="service-card"><div class="service-num">05</div><div class="service-title">Logo Design</div><div class="service-desc">Brand identity and logos.</div></div>
+        <div class="service-card"><div class="service-num">06</div><div class="service-title">Responsive Design</div><div class="service-desc">Mobile-friendly modern websites.</div></div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+    <h2 class="section-title">RECENT <span class="grad">PROJECTS</span></h2>
+
+    <div class="projects-grid">
+        <div class="project-card"><div class="project-preview">🛍️</div><div class="project-body"><div class="project-title">Lemaz Boutique</div><div class="project-desc">Luxury boutique website.</div></div></div>
+        <div class="project-card"><div class="project-preview">🌐</div><div class="project-body"><div class="project-title">Siato Agency</div><div class="project-desc">Agency landing page.</div></div></div>
+        <div class="project-card"><div class="project-preview">🎨</div><div class="project-body"><div class="project-title">Restaurant UI</div><div class="project-desc">Restaurant UI design.</div></div></div>
+        <div class="project-card"><div class="project-preview">⚙️</div><div class="project-body"><div class="project-title">Shop Dashboard</div><div class="project-desc">Laravel admin dashboard.</div></div></div>
+        <div class="project-card"><div class="project-preview">✏️</div><div class="project-body"><div class="project-title">Brand Identity Pack</div><div class="project-desc">Branding and logo package.</div></div></div>
+        <div class="project-card"><div class="project-preview">💼</div><div class="project-body"><div class="project-title">Salon Website</div><div class="project-desc">Salon website with booking.</div></div></div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+    <h2 class="section-title">ABOUT <span class="grad">ME</span></h2>
+
+    <div class="about-grid">
+      
+        <div class="about-text">
+            <p>Hi! I'm <strong style="color:var(--white)">Gladys Siato</strong>, a passionate UI Designer and Web Developer based in <strong style="color:var(--white)">Nairobi, Kenya</strong>. I help businesses of all sizes build beautiful, functional websites that attract more customers and grow their brand online.</p>
+        <p>From simple landing pages to complex Laravel web applications, I deliver clean, modern designs with fast turnaround times and unlimited revisions until you're 100% satisfied.</p>
+        <p>Whether you have a boutique, a salon, a shop or a startup anywhere in Kenya — I'll build you something amazing. Let's work together! 🚀</p>
+        <div class="skills-list">
+
+            <div class="skills">
+                <span class="skill">HTML</span>
+                <span class="skill">CSS</span>
+                <span class="skill">JavaScript</span>
+                <span class="skill">PHP</span>
+                <span class="skill">Laravel</span>
+                <span class="skill">Figma</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+    <h2 class="section-title">CONTACT <span class="grad">ME</span></h2>
+
+    <div class="contact-grid">
+        <div>
+            <div class="contact-card">
+                <h4>Phone</h4>
+                <p>0796 147 145</p>
+            </div>
+
+            <div class="contact-card">
+                <h4>Email</h4>
+                <p>gladysmatipei98@mail.com</p>
+            </div>
+
+            <div class="contact-card">
+                <h4>Location</h4>
+                <p>Nairobi, Kenya</p>
+            </div>
+        </div>
+
+        <form class="contact-form" onsubmit="sendWhatsapp(event)">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="text" id="phone" placeholder="Phone Number" required>
+            <select id="service">
+                <option>UI Design</option>
+                <option>Website</option>
+                <option>Logo Design</option>
+            </select>
+            <textarea id="message" placeholder="Your Message"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Gladys Siato. All Rights Reserved.</p>
+</footer>
+
+<a href="https://wa.me/254796147145" class="whatsapp">💬</a>
+
+<script>
+function toggleMenu(){
+    const nav = document.getElementById("navLinks");
+    nav.style.display = nav.style.display === "flex" ? "none" : "flex";
+}
+
+function sendWhatsapp(e){
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let service = document.getElementById("service").value;
+    let message = document.getElementById("message").value;
+
+    let text = `Hello Gladys, my name is ${name}.
+Phone: ${phone}
+Service: ${service}
+Message: ${message}`;
+
+    let url = "https://wa.me/254796147145?text=" + encodeURIComponent(text);
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
